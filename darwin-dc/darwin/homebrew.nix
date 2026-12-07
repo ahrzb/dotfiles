@@ -5,7 +5,10 @@
       path = ../homebrew-tap;
       name = "homebrew-local";
     };
-    trust.casks = [ "ahrzb/local/dr-sprinto" ];
+    trust.casks = [
+      "ahrzb/local/connect-tunnel"
+      "ahrzb/local/dr-sprinto"
+    ];
   };
 
   homebrew = {
@@ -41,6 +44,9 @@
       "zed"
       # Sprinto compliance agent (SOC 2 device checks)
       "ahrzb/local/dr-sprinto"
+      # SonicWall Connect Tunnel: VPN client for Serviceplan's SMA 1000 (mobile.serviceplan.com).
+      # Replaces the App Store-only "SonicWall Mobile Connect", which this device can't install.
+      "ahrzb/local/connect-tunnel"
     ];
   };
 }

@@ -11,8 +11,8 @@
     ghostty.enable = true;
     gh.enable = true;
     # ~/.aws/config (read-only; edit here, not with `aws configure` or `granted sso populate`).
-    # One SSO session for every profile: `aws sso login` once, then `assume <profile>` or
-    # `--profile`. Roles are the IAM Identity Center permission sets of each account.
+    # One SSO session per organization: `aws sso login --sso-session <name>` once, then
+    # `assume <profile>` or `--profile`. Roles are the IAM Identity Center permission sets.
     awscli = {
       enable = true;
       settings = {
@@ -35,6 +35,19 @@
           sso_account_id = "640721796322";
           sso_role_name = "ReadOnlyWithStytchTfState";
           region = "eu-west-1";
+        };
+        # Client: SP Group (House of Communication). Separate SSO, so log in to it separately.
+        "sso-session spgroup" = {
+          sso_start_url = "https://spgroup.awsapps.com/start";
+          sso_region = "eu-central-1";
+          sso_registration_scopes = "sso:account:access";
+        };
+        # spai-os-dev (aws-spai-dev@house-of-communication.com)
+        "profile spai-os-dev" = {
+          sso_session = "spgroup";
+          sso_account_id = "752598286276";
+          sso_role_name = "spai-engineer";
+          region = "eu-central-1";
         };
       };
     };

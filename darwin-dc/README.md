@@ -22,7 +22,8 @@ sudo ./result/sw/bin/darwin-rebuild switch --flake .#dc-ahrzb-mbp
 #### After first switch
 
 * 1Password: enable *Settings → Developer → Use the SSH agent* and *Integrate with 1Password CLI*. SSH uses the 1Password agent for every host.
-* AWS: `aws sso login` (one SSO session covers every profile). Profiles live in `home/home.nix` (`programs.awscli`): `default` is the sandbox, `stytch-ro` the read-only internal-automations account. Switch with `assume <profile>` or pass `--profile`.
+* AWS: one SSO session per organization; log in to each with `aws sso login --sso-session <name>` (`datachef`, `spgroup`). Profiles live in `home/home.nix` (`programs.awscli`): `default` is the DataChef sandbox, `stytch-ro` the read-only internal-automations account, `spai-os-dev` SP Group's SPAI dev account. Switch with `assume <profile>` or pass `--profile`.
+* SP VPN (Serviceplan): *Connect Tunnel* (cask `ahrzb/local/connect-tunnel`; stands in for the App Store-only "SonicWall Mobile Connect"). Add a connection named `SP VPN`, server `mobile.serviceplan.com`, then pick a realm: `mobile` (split tunnel, company traffic only) or `mobile (non-split)` (all traffic, exits as 185.130.34.1). It can't be set up from inside the Serviceplan office network except via the guest Wi-Fi. Bump the cask's `version`/`sha256` by hand for new releases.
 * Datadog (`pup`): `pup auth login` (browser OAuth; set `DD_SITE`, e.g. `datadoghq.eu`, if the org isn't on `datadoghq.com`).
 * Google Cloud: `gcloud auth login` and `gcloud auth application-default login`.
 * Google Workspace (`gws`): after gcloud, `gws auth setup` once (creates an OAuth client in a Cloud project), then `gws auth login -s drive,gmail,calendar,sheets,docs`. Credentials are encrypted with a key in the macOS keychain.
