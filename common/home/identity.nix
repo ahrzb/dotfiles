@@ -1,13 +1,8 @@
 # Two identities, selected by directory under ~/repos/<host>/:
 # the host's `identity.default` everywhere, the other one inside its own directories.
-# Switches the git email (includeIf) and the omp profile (OMP_PROFILE). GitHub uses one
-# account everywhere, so gh isn't switched.
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+# Switches the git email (includeIf). GitHub uses one account everywhere, so gh isn't
+# switched, and omp profiles are picked by hand (see omp.nix).
+{ config, lib, ... }:
 let
   cfg = config.identity;
   hosts = [
@@ -26,32 +21,6 @@ let
     };
   };
   other = if cfg.default == "work" then "personal" else "work";
-
-  # Re-export `pkg` with `bin` wrapped: started under the other identity's directories,
-  # it gets `env` unless the caller already set those variables (even to empty).
-  withIdentityEnv =
-    pkg: bin: env:
-    let
-      wrapper = pkgs.writeShellScript "${bin}-identity" ''
-        case "$PWD/" in
-          ${lib.concatMapStringsSep " | " (dir: ''"$HOME/repos/${dir}/"*'') identities.${other}.dirs})
-            ${lib.concatStringsSep "\n" (
-              lib.mapAttrsToList (name: value: ''export ${name}="''${${name}-${value}}"'') env
-            )}
-            ;;
-        esac
-        exec ${pkg}/bin/${bin} "$@"
-      '';
-    in
-    pkgs.symlinkJoin {
-      name = "${pkg.pname}-identity-${pkg.version}";
-      inherit (pkg) pname version meta;
-      paths = [ pkg ];
-      postBuild = ''
-        rm "$out/bin/${bin}"
-        ln -s ${wrapper} "$out/bin/${bin}"
-      '';
-    };
 in
 {
   options.identity = {
@@ -62,12 +31,6 @@ in
       ];
       default = "personal";
       description = "Identity used under ~/repos/<host>/ outside the other identity's directories.";
-    };
-    other = lib.mkOption {
-      type = lib.types.str;
-      readOnly = true;
-      default = other;
-      description = "The non-default identity; also the name of its omp profile.";
     };
   };
 
@@ -82,7 +45,5 @@ in
         condition = "gitdir/i:~/repos/${dir}/**";
         contents.user.email = identities.${other}.email;
       }) identities.${other}.dirs;
-
-    programs.omp.package = withIdentityEnv pkgs.omp "omp" { OMP_PROFILE = other; };
   };
 }

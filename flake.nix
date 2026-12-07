@@ -12,9 +12,6 @@
 
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
-    omp.url = "github:can1357/oh-my-pi";
-    omp.inputs.nixpkgs.follows = "nixpkgs";
-
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
 

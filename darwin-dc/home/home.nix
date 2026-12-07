@@ -1,7 +1,7 @@
 {
   home.stateVersion = "26.05";
 
-  # Work identity by default; ~/repos/<host>/ahrzb/ switches the git email and omp to personal.
+  # Work identity by default; ~/repos/<host>/ahrzb/ switches the git email to personal.
   identity.default = "work";
 
   programs = {
@@ -40,6 +40,7 @@
     };
     # `assume <profile>` switches the shell to a profile from ~/.aws/config.
     granted.enable = true;
+    # omp itself comes from Tern; this adds its themes to each profile.
     omp.enable = true;
     k9s.enable = true;
     zed-editor.enable = true;
