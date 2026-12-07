@@ -9,11 +9,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "ntn";
-  version = "0.23.29";
+  version = "0.23.36";
 
   src = fetchurl {
     url = "https://ntn.dev/releases/v${finalAttrs.version}/ntn-aarch64-apple-darwin.tar.gz";
-    hash = "sha256-+g7zPqnQhw4t568sS8nWMqaKmaqXGqFdXLr4nz6mseU=";
+    hash = "sha256-y3o2owUegW6aJrCv6JJEB8vN7M21n4fYizpzWz986/w=";
   };
 
   nativeBuildInputs = [ installShellFiles ];

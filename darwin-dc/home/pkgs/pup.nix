@@ -8,11 +8,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "pup";
-  version = "2.4.5";
+  version = "3.0.1";
 
   src = fetchurl {
     url = "https://github.com/DataDog/pup/releases/download/v${finalAttrs.version}/pup_${finalAttrs.version}_Darwin_arm64.tar.gz";
-    hash = "sha256-1rqc5VGpUggiNYbc8XqtKlhM7trruk+bWc2/OV+i9QM=";
+    hash = "sha256-RpSgCA5rGIBb1mFvw0nwRjvs1L6E1sLHsZfp482iSQY=";
   };
   # The archive has no top-level directory.
   sourceRoot = ".";
