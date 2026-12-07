@@ -25,6 +25,8 @@
 
     casks = [
       "1password"
+      # Google Antigravity CLI (`agy`). The cask turns off its self-update; it upgrades on switch.
+      "antigravity-cli"
       "claude"
       "clockify"
       "docker-desktop"
@@ -32,7 +34,11 @@
       "ghostty"
       "google-chrome"
       "helium-browser"
+      # Microsoft 365 Copilot (renamed upstream; same app, com.microsoft.m365copilot)
+      "microsoft-copilot"
       "microsoft-teams"
+      # Desktop sync client only (connects to an existing server)
+      "nextcloud"
       # Missive is deployed by Fleet (root-owned); brew bundle fails on the existing app.
       "notion"
       "raycast"
