@@ -4,6 +4,13 @@
   # Work identity by default; ~/repos/<host>/ahrzb/ switches the git email to personal.
   identity.default = "work";
 
+  # Commands the skills repo's link-skills.sh installs (pick-model), and strata's own
+  # installer (`bun scripts/install.ts --prefix ~/.local/opt/strata` in the strata checkout).
+  home.sessionPath = [
+    "$HOME/.local/bin"
+    "$HOME/.local/opt/strata/current/bin"
+  ];
+
   programs = {
     # DataChef project environments (Inception templates). Its cd hook (zsh, nu) spawns
     # `devenv shell` in projects with a devenv.nix once trusted with `devenv allow`.

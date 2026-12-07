@@ -17,11 +17,17 @@
     terraform
     terraform-ls
 
+    # Linux containers without Docker Desktop: colima runs the open-source Docker engine
+    # in a Lima VM (`colima start --vm-type vz --vz-rosetta`); the docker CLI talks to it.
+    colima
+    docker-client
+
     # Kubernetes
     kubectl
     kubernetes-helm
 
     # Languages
+    bun
     go
     nodejs
     pnpm

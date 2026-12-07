@@ -28,6 +28,7 @@ sudo ./result/sw/bin/darwin-rebuild switch --flake .#dc-ahrzb-mbp
 * Google Cloud: `gcloud auth login` and `gcloud auth application-default login`.
 * Google Workspace (`gws`): after gcloud, `gws auth setup` once (creates an OAuth client in a Cloud project), then `gws auth login -s drive,gmail,calendar,sheets,docs`. Credentials are encrypted with a key in the macOS keychain.
 * Notion (`ntn`): `ntn login`.
+* Rust: `rustup default stable` once; nix installs only `rustup`.
 * `pup` and `ntn` aren't in nixpkgs; `home/pkgs/` pins their release binaries, so `nix flake update` doesn't bump them. Update `version` and `hash` there by hand (`ntn update` can't write to the Nix store).
 * Identities: work by default under `~/repos/<host>/`; `~/repos/<host>/ahrzb/` is personal. That switches the git email. Outside `~/repos/<host>/`, git refuses to commit (no global email).
   * GitHub: one personal account everywhere (DataChef uses it too); `gh auth login` once. gh is also git's HTTPS credential helper.
