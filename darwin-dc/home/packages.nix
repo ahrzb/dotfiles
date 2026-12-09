@@ -22,6 +22,9 @@
     colima
     docker-client
 
+    # Public URLs for local services (unfree)
+    ngrok
+
     # Kubernetes
     kubectl
     kubernetes-helm
