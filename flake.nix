@@ -61,6 +61,15 @@
         };
       });
 
+      # The system's nixpkgs with unfree allowed; the `pkgs` registry entry points here.
+      legacyPackages = forAllSystems (
+        system:
+        import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+        }
+      );
+
       devShells = forAllSystems (
         system:
         let

@@ -5,8 +5,9 @@
     "nix-command"
     "flakes"
   ];
-  # `nixpkgs` is registered automatically; `pkgs` is a shorter alias, e.g. `nix shell pkgs#jq`.
-  nix.registry.pkgs.flake = inputs.nixpkgs;
+  # `nixpkgs` is registered automatically (upstream, free packages only). `pkgs` is this flake's
+  # `legacyPackages`: the same nixpkgs with unfree allowed, e.g. `nix shell pkgs#ngrok`.
+  nix.registry.pkgs.flake = inputs.self;
 
   nixpkgs.config.allowUnfree = true;
 
