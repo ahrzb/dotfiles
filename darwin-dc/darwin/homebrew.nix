@@ -25,6 +25,8 @@
 
     casks = [
       "1password"
+      # Google Antigravity desktop app (agent manager; not the separate `antigravity-ide`)
+      "antigravity"
       # Google Antigravity CLI (`agy`). The cask turns off its self-update; it upgrades on switch.
       "antigravity-cli"
       "claude"
