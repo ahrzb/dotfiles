@@ -29,8 +29,9 @@ sudo ./result/sw/bin/darwin-rebuild switch --flake .#dc-ahrzb-mbp
 * Google Workspace (`gws`): after gcloud, `gws auth setup` once (creates an OAuth client in a Cloud project), then `gws auth login -s drive,gmail,calendar,sheets,docs`. Credentials are encrypted with a key in the macOS keychain.
 * Notion (`ntn`): `ntn login`.
 * ngrok: `ngrok config add-authtoken <token>` (token from the ngrok dashboard).
+* Sentry (`sentry-cli`): `sentry-cli login` (stores an auth token in `~/.sentryclirc`).
 * Rust: `rustup default stable` once; nix installs only `rustup`.
-* `pup` and `ntn` aren't in nixpkgs; `home/pkgs/` pins their release binaries, so `nix flake update` doesn't bump them. Update `version` and `hash` there by hand (`ntn update` can't write to the Nix store).
+* `pup`, `ntn` and `sentry-cli` aren't in nixpkgs (or lag there); `home/pkgs/` pins their release binaries, so `nix flake update` doesn't bump them. Update `version` and `hash` there by hand (`ntn update` and `sentry-cli update` can't write to the Nix store).
 * Identities: work by default under `~/repos/<host>/`; `~/repos/<host>/ahrzb/` is personal. That switches the git email. Outside `~/repos/<host>/`, git refuses to commit (no global email).
   * GitHub: one personal account everywhere (DataChef uses it too); `gh auth login` once. gh is also git's HTTPS credential helper.
 * Shell: Ghostty starts a login zsh (environment) that execs nushell. `assume` works in nu too.

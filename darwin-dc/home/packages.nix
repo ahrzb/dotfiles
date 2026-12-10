@@ -11,6 +11,8 @@
     # Datadog and Notion; official release binaries packaged in ./pkgs (not in nixpkgs)
     (callPackage ./pkgs/pup.nix { })
     (callPackage ./pkgs/ntn.nix { })
+    # Sentry; nixpkgs' sentry-cli is a major version behind, so also an upstream binary
+    (callPackage ./pkgs/sentry-cli.nix { })
 
     # IaC
     opentofu
