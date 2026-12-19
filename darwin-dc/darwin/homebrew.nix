@@ -29,6 +29,7 @@
       "antigravity"
       # Google Antigravity CLI (`agy`). The cask turns off its self-update; it upgrades on switch.
       "antigravity-cli"
+      "chatgpt"
       "claude"
       "clockify"
       "docker-desktop"
