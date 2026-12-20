@@ -37,6 +37,8 @@
       "ghostty"
       "google-chrome"
       "helium-browser"
+      # Herdr desktop app (terminals and coding agents); installs herdr-core on first run
+      "herdr-app"
       # Microsoft 365 Copilot (renamed upstream; same app, com.microsoft.m365copilot)
       "microsoft-copilot"
       "microsoft-teams"
