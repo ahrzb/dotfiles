@@ -27,6 +27,9 @@
     # Public URLs for local services (unfree)
     ngrok
 
+    # Audio/video conversion
+    ffmpeg
+
     # Kubernetes
     kubectl
     kubernetes-helm
