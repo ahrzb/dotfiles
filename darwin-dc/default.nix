@@ -1,5 +1,6 @@
 {
   imports = [
+    ./darwin/developer-tools.nix
     ./darwin/homebrew.nix
     ./darwin/preferences.nix
   ];

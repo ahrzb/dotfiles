@@ -36,7 +36,12 @@ sudo ./result/sw/bin/darwin-rebuild switch --flake .#dc-ahrzb-mbp
   * GitHub: one personal account everywhere (DataChef uses it too); `gh auth login` once. gh is also git's HTTPS credential helper.
 * Shell: Ghostty starts a login zsh (environment) that execs nushell. `assume` works in nu too.
 * Projects: DataChef repos use devenv. Run `devenv allow` once per repo; then `cd` into it starts `devenv shell` (nushell) and leaving the directory exits it. Don't add a `.envrc` with `use devenv` to those repos, or direnv would load it too. direnv is for flake repos (`use flake`), e.g. this one.
-* No Xcode Command Line Tools: their bundled Python 3.9 fails DataChef's Fleet vulnerability scan. Nix supplies git and python3/pip3; compilers come from devenv shells. If macOS offers to install the Command Line Tools (running `/usr/bin/cc`, `make`, `lldb`, …) or Software Update lists them, decline.
+* No Xcode Command Line Tools (CLT): their bundled Python 3.9 fails DataChef's Fleet vulnerability scan, and no CLT release updates it. Nix supplies git and python3/pip3; compilers come from devenv shells.
+  * Without the CLT, `/usr/bin/git`, `python3`, `cc`, `make`, … are Apple stubs that open the "Install Command Line Developer Tools" dialog. Terminals find the Nix tools first. Apps started from the Dock, Finder or Raycast get launchd's PATH instead, so `darwin/developer-tools.nix` sets that to Nix-first (`launchctl config user path`; takes effect after a reboot).
+  * Homebrew uses Nix's git (`HOMEBREW_GIT_PATH` in `/etc/homebrew/brew.env`, set in `darwin/homebrew.nix`); otherwise every `brew` run installs Homebrew's own git.
+  * If the dialog still appears, click **Cancel**: only that command fails. Installing brings the Fleet finding back. Software Update keeps listing a CLT update (SIP keeps the old receipts); skip it.
+  * Still needs the CLT: apps that call `/usr/bin/git` by full path, Homebrew formulae built from source, Xcode builds.
+  * Remove a reinstalled CLT: `sudo rm -rf /Library/Developer/CommandLineTools && sudo xcode-select --reset`.
 * omp is Tern's: Tern installs and updates it (`~/.local/bin/omp` links to Tern's copy); Nix only adds its themes. Pick the profile by hand: `omp --profile work`, `omp --profile personal` (or `OMP_PROFILE`); plain `omp` is the default profile.
   * Log in once in each profile you use.
   * omp browser relay (lets omp drive your logged-in Chrome tabs): run `omp browser-relay install`, then in Chrome open `chrome://extensions`, enable *Developer mode*, *Load unpacked* `~/.omp/browser-relay/extension`. One extension serves every profile; run `omp --profile <name> config set browser.relay true` in each.
