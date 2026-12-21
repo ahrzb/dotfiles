@@ -1,4 +1,12 @@
+{ pkgs, ... }:
 {
+  # No Command Line Tools here, so no usable /usr/bin/git. Without a git, every brew run
+  # (including nix-homebrew's setup) installs Homebrew's own, which cleanup then removes.
+  # brew.env is read by every `brew` invocation, unlike `onActivation.extraEnv`.
+  environment.etc."homebrew/brew.env".text = ''
+    HOMEBREW_GIT_PATH=${pkgs.git}/bin/git
+  '';
+
   # Casks Homebrew doesn't ship, kept in this repo (tap `ahrzb/local`).
   nix-homebrew = {
     taps."ahrzb/homebrew-local" = builtins.path {
